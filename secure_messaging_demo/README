@@ -1,0 +1,76 @@
+# Post-Quantum Cryptography Python Demo
+
+This Python project demonstrates a basic **post-quantum cryptography (PQC)** workflow using the **Open Quantum Safe (OQS)** library with `liboqs-python`. The demo performs **key encapsulation**, derives a shared secret, and uses it to **encrypt and decrypt messages** with AES. This project is intended as a learning tool for experimenting with quantum-safe cryptography.
+
+## Features
+
+- Generates PQC key pairs using the **Kyber512** Key Encapsulation Mechanism (KEM)
+- Encapsulates and decapsulates a shared secret between sender and receiver
+- Derives an AES-256 key from the PQC shared secret
+- Encrypts a user-provided message using AES-CBC with PKCS7 padding
+- Decrypts messages using the provided AES key, IV, and ciphertext
+- Simple command-line interface for encrypting or decrypting messages
+
+## Requirements
+
+- Python 3.9 or higher
+- [liboqs-python](https://github.com/open-quantum-safe/liboqs-python)
+- [cryptography](https://cryptography.io/en/latest/)
+
+Install dependencies via pip:
+
+pip install oqs cryptography
+
+Usage
+
+Run the script:
+
+python demo.py
+
+
+You will be prompted to choose:
+
+(E)ncrypt – to encrypt a message
+
+(D)ecrypt – to decrypt a message
+
+Encrypting a Message
+
+The program generates PQC key pairs and encapsulates a shared secret.
+
+Enter a message when prompted.
+
+The program outputs:
+
+AES Key (hex)
+Initialization Vector (IV) (hex)
+Ciphertext (hex)
+
+
+Share these values with your recipient to allow decryption.
+
+Decrypting a Message
+
+Enter the AES key, IV, and ciphertext as hex values.
+
+The program will decrypt the message and display it.
+
+How It Works
+
+Key Encapsulation: The receiver generates a PQC key pair, and the sender uses the receiver’s public key to create a shared secret.
+
+Shared Secret Verification: Both sender and receiver verify that their shared secrets match.
+
+AES Key Derivation: The shared secret is hashed using SHA-256 to create a 256-bit AES key.
+
+Message Encryption: The plaintext message is padded and encrypted using AES-CBC with a random IV.
+
+Message Decryption: The recipient uses the AES key and IV to decrypt the ciphertext and remove padding.
+
+Notes
+
+AES encryption itself is not post-quantum secure, but the AES key is derived from a post-quantum shared secret, simulating a PQC key exchange.
+
+This project is for educational purposes and experimentation with PQC libraries.
+
+Real-world applications require additional security measures and proper key management.
